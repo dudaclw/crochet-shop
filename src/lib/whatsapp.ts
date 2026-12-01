@@ -9,3 +9,7 @@ export function linkWhatsappProduto(produto: Produto): string {
 
   return `https://wa.me/${config.whatsappNumero}?text=${encodeURIComponent(mensagem)}`;
 }
+
+export function linkWhatsappConversa(): string {
+  return `https://wa.me/${config.whatsappNumero}?text=${encodeURIComponent(config.whatsappTemplateGeral)}`;
+}

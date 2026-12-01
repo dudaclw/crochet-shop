@@ -10,6 +10,7 @@ export const config: ConfiguracaoGlobal = {
     `Oi! Vi a peça "${nomeProduto}" no site e queria saber mais.`,
   whatsappTemplateSobEncomenda: (nomeProduto) =>
     `Oi! Tenho interesse em encomendar a peça "${nomeProduto}" — podemos combinar os detalhes?`,
+  whatsappTemplateGeral: "Oi! Vi o site e queria conversar sobre uma peça de crochê.",
   instagramHandle: "@crochet.by.miia",
   horarioAtendimento: "Segunda a sexta, das 9h às 18h",
   logoPlaceholder: "/placeholders/logo.webp",

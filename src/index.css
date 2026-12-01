@@ -51,6 +51,16 @@
       transform: translateY(10px);
     }
   }
+  @keyframes faixa {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes girar {
+    to {
+      transform: rotate(360deg);
+    }
+  }
   @keyframes aparecer {
     from {
       opacity: 0;
