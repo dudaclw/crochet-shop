@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { config } from "../data/config";
 import { linkWhatsappConversa } from "../lib/whatsapp";
+import { linkClasses } from "../admin/estilos";
 
 const links = [
   { to: "/", label: "Início" },
@@ -9,11 +10,6 @@ const links = [
   { to: "/sobre", label: "Sobre" },
 ];
 
-// pílula: ativo fica preenchido em vinho claro, os outros só ganham fundo no hover
-const linkClasses = ({ isActive }: { isActive: boolean }) =>
-  `rounded-full px-4 py-2 text-[15px] font-semibold toque ${
-    isActive ? "bg-wine-50 text-wine-700" : "text-ink hover:bg-wine-50/70 hover:text-wine-700 active:bg-wine-50"
-  }`;
 
 // faixa do topo: corre devagar (marquee); repetida 2x pra emenda não aparecer
 const avisos = [

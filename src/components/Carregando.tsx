@@ -8,7 +8,7 @@ export function Carregando({ erro, tentarDeNovo }: { erro: boolean; tentarDeNovo
           <button
             type="button"
             onClick={tentarDeNovo}
-            className="rounded-token-md bg-wine-700 px-5 py-2.5 font-semibold text-white hover:bg-wine-900 active:bg-wine-900 toque"
+            className="rounded-full bg-wine-700 px-6 py-2.5 font-semibold text-white shadow-token-soft hover:bg-wine-900 active:bg-wine-900 toque"
           >
             Tentar de novo
           </button>

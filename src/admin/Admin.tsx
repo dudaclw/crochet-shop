@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link, Navigate, Outlet, Route, Routes, useNavigate } from "react-router-dom";
+import { Link, NavLink, Navigate, Outlet, Route, Routes, useNavigate } from "react-router-dom";
 import { authService } from "../lib/authService";
+import { config } from "../data/config";
+import { botaoMini, linkClasses } from "./estilos";
 import { FormProduto } from "./FormProduto";
 import { ListaProdutos } from "./ListaProdutos";
 import { EditarCarrossel } from "./EditarCarrossel";
@@ -18,29 +20,41 @@ function RequireAdmin() {
 
   return (
     <>
-      <header className="border-b border-line bg-wine-900 text-cream">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-5 py-3 text-sm">
-          <Link to="/admin" className="font-display text-lg">
-            Admin
+      {/* mesmo header da loja (claro, logo no círculo, links em pílula); no celular os links descem pra 2ª linha */}
+      <header className="sticky top-0 z-40 border-b border-wine-100/70 bg-linen/95 backdrop-blur">
+        <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-2.5 md:py-3.5">
+          <Link to="/admin" className="flex items-center gap-3 toque">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-wine-50 ring-1 ring-wine-100">
+              <img src={config.logoPlaceholder} alt="" className="h-9 w-9" />
+            </span>
+            <span className="flex flex-col leading-tight">
+              <span className="font-display text-xl font-semibold tracking-tight text-wine-900">{config.nomeAtelie}</span>
+              <span className="text-xs font-semibold tracking-wide text-ink-soft uppercase">Painel do ateliê</span>
+            </span>
           </Link>
-          <div className="flex items-center gap-1">
-            <Link to="/admin/carrossel" className="px-2 py-2.5 hover:underline active:underline toque">
+
+          <nav aria-label="Admin" className="order-last flex w-full items-center gap-1 md:order-none md:w-auto">
+            <NavLink to="/admin" end className={linkClasses}>
+              Produtos
+            </NavLink>
+            <NavLink to="/admin/carrossel" className={linkClasses}>
               Carrossel
-            </Link>
-            <Link to="/" className="px-2 py-2.5 hover:underline active:underline toque">
+            </NavLink>
+            <NavLink to="/" className={linkClasses}>
               Ver loja
-            </Link>
-            <button
-              type="button"
-              onClick={async () => {
-                await authService.logout();
-                navigate("/admin/login");
-              }}
-              className="px-2 py-2.5 font-semibold hover:underline active:underline toque"
-            >
-              Sair
-            </button>
-          </div>
+            </NavLink>
+          </nav>
+
+          <button
+            type="button"
+            onClick={async () => {
+              await authService.logout();
+              navigate("/admin/login");
+            }}
+            className={`${botaoMini} text-sm font-semibold text-wine-700`}
+          >
+            Sair
+          </button>
         </div>
       </header>
       <Outlet />

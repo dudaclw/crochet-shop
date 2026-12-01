@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { authService } from "../lib/authService";
-import { campo } from "./estilos";
+import { config } from "../data/config";
+import { botao, campo, titulo } from "./estilos";
 
 const mensagens = {
   invalido: "E-mail ou senha incorretos.",
@@ -29,8 +30,24 @@ export function Login() {
   }
 
   return (
-    <form onSubmit={entrar} className="mx-auto flex max-w-sm flex-col gap-4 px-5 py-16">
-      <h1 className="text-2xl">Entrar no admin</h1>
+    <div className="relative flex min-h-svh items-center justify-center overflow-hidden px-5 py-16">
+      {/* mesmas manchas suaves do topo da Home */}
+      <div aria-hidden="true" className="absolute -top-32 -right-24 h-96 w-96 rounded-full bg-wine-100/60 blur-3xl" />
+      <div aria-hidden="true" className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-rose-100/70 blur-3xl" />
+
+    <form
+      onSubmit={entrar}
+      className="relative flex w-full max-w-sm flex-col gap-4 rounded-[2rem] bg-linen p-7 shadow-token-soft ring-1 ring-wine-100"
+    >
+      <div className="flex flex-col items-center gap-3 pb-2 text-center">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-wine-50 ring-1 ring-wine-100">
+          <img src={config.logoPlaceholder} alt="" className="h-12 w-12" />
+        </span>
+        <span className="rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-wine-700 ring-1 ring-wine-100">
+          {config.nomeAtelie}
+        </span>
+        <h1 className={titulo}>Entrar no admin</h1>
+      </div>
       <label className="flex flex-col gap-1 text-sm font-semibold">
         E-mail
         <input name="email" type="email" autoComplete="username" required className={campo} />
@@ -44,12 +61,10 @@ export function Login() {
           {mensagens[erro]}
         </p>
       )}
-      <button
-        disabled={entrando}
-        className="rounded-token-md bg-wine-700 px-6 py-3 font-semibold text-white hover:bg-wine-900 disabled:opacity-50 active:bg-wine-900 toque"
-      >
+      <button disabled={entrando} className={`${botao} mt-2`}>
         {entrando ? "Entrando…" : "Entrar"}
       </button>
     </form>
+    </div>
   );
 }

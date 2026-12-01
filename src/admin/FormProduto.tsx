@@ -4,7 +4,7 @@ import { produtosRepository, type DadosProduto } from "../lib/produtosRepository
 import { useProdutos } from "../lib/useProdutos";
 import { Carregando } from "../components/Carregando";
 import type { Produto, TipoProduto } from "../types/product";
-import { campo } from "./estilos";
+import { botao, botaoContorno, campo, titulo } from "./estilos";
 import { AdicionarFotos } from "./AdicionarFotos";
 
 function Campo({ rotulo, children, className = "" }: { rotulo: string; children: ReactNode; className?: string }) {
@@ -64,7 +64,7 @@ function Formulario({ inicial }: { inicial?: Produto }) {
   // campos fora do tipo atual ficam só escondidos (hidden), então não perdem o valor ao trocar o tipo
   return (
     <form onSubmit={salvar} className="mx-auto flex max-w-2xl flex-col gap-4 px-5 py-8">
-      <h1 className="text-2xl">{inicial ? "Editar produto" : "Novo produto"}</h1>
+      <h1 className={titulo}>{inicial ? "Editar produto" : "Novo produto"}</h1>
 
       <Campo rotulo="Nome">
         <input name="nome" required defaultValue={inicial?.nome} className={campo} />
@@ -99,7 +99,7 @@ function Formulario({ inicial }: { inicial?: Produto }) {
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
           {imagens.map((src, i) => (
             <div key={i} className="relative">
-              <img src={src} alt="" className="aspect-[4/5] w-full rounded-token-sm object-cover ring-1 ring-line" />
+              <img src={src} alt="" className="aspect-[4/5] w-full rounded-token-md object-cover ring-1 ring-wine-100" />
               {i === 0 && (
                 <span className="absolute bottom-1 left-1 rounded-full bg-wine-700 px-2 py-0.5 text-[10px] font-semibold text-white">
                   Capa
@@ -151,14 +151,14 @@ function Formulario({ inicial }: { inicial?: Produto }) {
       <div className="flex gap-3">
         <button
           disabled={enviando || salvando}
-          className="flex-1 rounded-token-md bg-wine-700 px-6 py-3 font-semibold text-white hover:bg-wine-900 disabled:opacity-50 sm:flex-none active:bg-wine-900 toque"
+          className={`${botao} flex-1 sm:flex-none`}
         >
           {salvando ? "Salvando…" : "Salvar"}
         </button>
         <button
           type="button"
           onClick={() => navigate("/admin")}
-          className="flex-1 rounded-token-md bg-white px-6 py-3 font-semibold ring-1 ring-line hover:bg-wine-50 sm:flex-none active:bg-wine-50 toque"
+          className={`${botaoContorno} flex-1 sm:flex-none`}
         >
           Cancelar
         </button>

@@ -4,7 +4,7 @@ import { Carregando } from "../components/Carregando";
 import { produtosRepository } from "../lib/produtosRepository";
 import { lerCarrossel, type FotoCarrossel } from "../lib/vitrine";
 import { AdicionarFotos } from "./AdicionarFotos";
-import { campo } from "./estilos";
+import { botao, botaoContorno, botaoMini, campo, titulo } from "./estilos";
 
 const focos = [
   { valor: 15, rotulo: "Esquerda" },
@@ -53,7 +53,7 @@ export function EditarCarrossel() {
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-4 px-5 py-8">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl">Carrossel da página inicial</h1>
+        <h1 className={titulo}>Carrossel da página inicial</h1>
         <p className="text-sm text-ink-soft">
           As fotos passam sozinhas, nesta ordem, a cada 5 segundos. Fotos em pé ficam melhores no
           celular; nas deitadas, escolha qual parte deve aparecer.
@@ -68,7 +68,7 @@ export function EditarCarrossel() {
                 src={foto.url}
                 alt=""
                 style={{ objectPosition: `${foto.foco}% 50%` }}
-                className="aspect-[9/16] w-full rounded-token-sm object-cover ring-1 ring-line"
+                className="aspect-[9/16] w-full rounded-token-md object-cover ring-1 ring-wine-100"
               />
               <span className="absolute bottom-1 left-1 rounded-full bg-wine-700 px-2 py-0.5 text-xs font-semibold text-white">
                 {i + 1}ª
@@ -106,7 +106,7 @@ export function EditarCarrossel() {
                 disabled={i === 0}
                 onClick={() => mover(i, -1)}
                 aria-label={`Mover foto ${i + 1} para antes`}
-                className="flex-1 rounded-token-sm bg-white py-2 ring-1 ring-line hover:bg-wine-50 disabled:opacity-40 active:bg-wine-50 toque"
+                className={`${botaoMini} flex-1`}
               >
                 ←
               </button>
@@ -115,7 +115,7 @@ export function EditarCarrossel() {
                 disabled={i === fotos.length - 1}
                 onClick={() => mover(i, 1)}
                 aria-label={`Mover foto ${i + 1} para depois`}
-                className="flex-1 rounded-token-sm bg-white py-2 ring-1 ring-line hover:bg-wine-50 disabled:opacity-40 active:bg-wine-50 toque"
+                className={`${botaoMini} flex-1`}
               >
                 →
               </button>
@@ -143,14 +143,14 @@ export function EditarCarrossel() {
           type="button"
           onClick={salvar}
           disabled={enviando || salvando}
-          className="flex-1 rounded-token-md bg-wine-700 px-6 py-3 font-semibold text-white hover:bg-wine-900 disabled:opacity-50 sm:flex-none active:bg-wine-900 toque"
+          className={`${botao} flex-1 sm:flex-none`}
         >
           {salvando ? "Salvando…" : "Salvar"}
         </button>
         <button
           type="button"
           onClick={() => navigate("/admin")}
-          className="flex-1 rounded-token-md bg-white px-6 py-3 font-semibold ring-1 ring-line hover:bg-wine-50 sm:flex-none active:bg-wine-50 toque"
+          className={`${botaoContorno} flex-1 sm:flex-none`}
         >
           Cancelar
         </button>
