@@ -1,4 +1,3 @@
-import { PlaceholderImage } from "../components/PlaceholderImage";
 import { config } from "../data/config";
 
 export function Sobre() {
@@ -24,9 +23,22 @@ export function Sobre() {
         </p>
       </div>
 
-      <div className="w-full max-w-[220px] md:max-w-[260px]">
-        <PlaceholderImage src="/placeholders/logo.webp" alt="Mia's Crochet" aspect="aspect-square" />
-      </div>
+      {/* foto da Mia, a dona, usando um top dela: cartão inclinado como a colagem da Home */}
+      <figure className="relative w-full max-w-[260px] md:mt-2 md:max-w-[320px]">
+        <div className="rotate-2 overflow-hidden rounded-[2rem] border-[6px] border-white bg-wine-100 shadow-[0_24px_48px_-20px_rgba(58,18,22,0.45)]">
+          <img
+            src="/sobre/mia.webp"
+            alt="Mia, dona do ateliê, usando um top de crochê turquesa com flor rosa feito por ela"
+            width={800}
+            height={1000}
+            decoding="async"
+            className="aspect-[4/5] w-full object-cover"
+          />
+        </div>
+        <figcaption className="absolute -bottom-4 -left-3 -rotate-3 rounded-full bg-wine-700 px-4 py-2 text-sm font-semibold text-white shadow-token-soft">
+          Oi, eu sou a Mia! <span aria-hidden="true">♥</span>
+        </figcaption>
+      </figure>
     </div>
   );
 }
